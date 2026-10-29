@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sansad Hub Tracker</title>
+<meta name="theme-color" content="#17233b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--card:#fffdf8;--ink:#17233b;--mut:#5d6679;--line:#ddd8ca;--acc:#c8401c;--acc2:#1f6f6b;--chip:#ece7d8;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151f;--card:#171e2b;--ink:#eae6da;--mut:#9aa3b5;--line:#2a3345;--acc:#ee6a45;--acc2:#4fb5ae;--chip:#222b3b;--on:#10151f}}
+:root[data-theme="dark"]{--bg:#10151f;--card:#171e2b;--ink:#eae6da;--mut:#9aa3b5;--line:#2a3345;--acc:#ee6a45;--acc2:#4fb5ae;--chip:#222b3b;--on:#10151f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Public Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;margin:0;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:12px}
+header h1{font-size:30px}header small{color:var(--mut);display:block;margin-top:4px}
+.who{font-size:13px;color:var(--mut)}
+nav{display:flex;gap:4px;margin:14px 0;overflow-x:auto}
+nav button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 16px;border-radius:999px;font:inherit;font-weight:500;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:12px}
+.kpi b{font:700 28px Newsreader,serif;display:block}.kpi span{font-size:12px;color:var(--mut)}
+h2{font-size:20px;margin-bottom:10px}h3{font-size:16px;margin-bottom:8px}
+.mut{color:var(--mut)}.cap{font-size:12.5px;color:var(--mut);margin:8px 0 0;font-style:italic}
+.bars .br{display:grid;grid-template-columns:minmax(90px,38%) 1fr 34px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bt{background:var(--chip);height:12px;border-radius:6px;overflow:hidden}.bt i{display:block;height:100%;background:var(--acc2)}.br b{text-align:right}
+.cols{display:flex;gap:4px;align-items:flex-end;height:120px}.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10px;color:var(--mut)}.cols i{display:block;width:100%;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;transition:height .6s}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:10px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:70px}.f2{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:5px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11.5px;color:var(--mut)}
+.tw{overflow-x:auto}[hidden]{display:none!important}[contenteditable]:focus{outline:2px solid var(--acc2);outline-offset:3px}[contenteditable]:empty:before{content:attr(data-ph);color:#8a90a0}.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 9px;font-size:11.5px;white-space:nowrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.row>*{flex:1;min-width:140px}.row .btn{flex:none}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:min(560px,94vw);padding:20px}
+dialog::backdrop{background:rgba(10,14,22,.6)}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px}.chk label{margin:0;font-weight:500;color:var(--ink);display:flex;gap:6px;align-items:center}.chk input{width:auto;margin:0}
+.paper{background:#fff;color:#17233b;border:1px solid var(--line);border-radius:6px;padding:26px}.paper .card,.paper .kpi{background:#fff;border-color:#ddd8ca}.paper .mut,.paper .cap,.paper th,.paper .kpi span{color:#5d6679}.paper .bt,.paper .chip{background:#ece7d8}.paper td,.paper th{border-color:#ddd8ca}.paper .cols div{color:#5d6679}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .3s}.toast.on{opacity:1}
+@media print{header,nav,.noprint{display:none!important}.paper{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Sansad Hub Tracker</h1><small>Samruddha Bharat Foundation. One shared record of everything the team does.</small></div><div class="who" id="who">Connecting…</div></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<dialog id="dlg"><form id="rf" method="dialog"></form></dialog>
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const TYPES=['Parliamentary Question','Debate and Discussion','Media and Rally Appearance','Background Note','Talking Points','Dissent Note','Explainer or Video (The Tryst)','Ground Report','Podcast','Working Group Meeting','Convention or Event','Other'];
+const SESS=['Budget Session','Monsoon Session','Winter Session','Special Session','Inter-session'];
+const SECS={hl:'Highlights',nar:'Written summary',typ:'Activity by category',trd:'Monthly trend',mem:'Team contribution',mp:'MPs supported',par:'Parties',ses:'Parliament sessions',top:'Topics',rem:'Remarks and next steps',set:'Full dataset'};
+const PRE={full:['hl','nar','typ','trd','mem','mp','par','ses','top','rem','set'],exec:['hl','nar','typ','mp','rem'],visual:['hl','typ','trd','mem','par'],data:['typ','mem','mp','par','set']};
+const S={view:'dash',range:'fy',docs:{},names:{},edit:null,q:'',ft:'',rep:null,scope:'me'};
+let db=null,user=null,me=null,uid=null,canEdit=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=d=>new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)};
+const all=sc=>Object.entries(S.docs).filter(([u])=>(sc||S.scope)==='team'||u===uid).flatMap(([u,it])=>it.map(e=>({...e,by:u})));
+const nm=u=>S.names[u]||(u===uid?'You':'Team member');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date());
+function span(basis,y,kind,i){const m0=basis==='fy'?3:0,sm=kind==='year'?0:kind==='half'?i*6:i*3,len=kind==='year'?12:kind==='half'?6:3;
+ const lab=(kind==='year'?'':kind==='half'?'H'+(i+1)+' ':'Q'+(i+1)+' ')+(basis==='fy'?'FY '+y+'-'+String(y+1).slice(2):'CY '+y);
+ return{s:new Date(y,m0+sm,1),e:new Date(y,m0+sm+len,1),len,lab}}
+function rangeOf(r){const n=new Date(),y=n.getFullYear(),fy=n.getMonth()>=3?y:y-1;
+ if(r==='month')return{s:new Date(y,n.getMonth(),1),e:new Date(y,n.getMonth()+1,1)};
+ if(r==='q'){const q=Math.floor(((n.getMonth()+9)%12)/3);return span('fy',fy,'q',q)}
+ if(r==='fy')return span('fy',fy,'year',0);if(r==='cy')return span('cy',y,'year',0);return{s:new Date(2000,0,1),e:new Date(2100,0,1)}}
+const inR=(e,r)=>{const d=new Date(e.date+'T00:00:00');return d>=r.s&&d<r.e};
+function per(c){const M=n=>new Date(2000,n,1).toLocaleDateString('en-IN',{month:'short'});
+ if(c.kind==='dates'){const s=new Date(c.from+'T00:00:00'),e=new Date(new Date(c.to+'T00:00:00').getTime()+864e5);return{s,e,lab:fmt(c.from)+' to '+fmt(c.to)}}
+ if(c.kind==='months')return{s:new Date(c.fy,c.fm,1),e:new Date(c.ty,c.tm+1,1),lab:M(c.fm)+' '+c.fy+' to '+M(c.tm)+' '+c.ty};
+ return span(c.basis,c.year,c.kind,c.idx)}
+function rdata(c){const r=per(c),pr={s:new Date(r.s-(r.e-r.s)),e:r.s};return{r,l:all(c.scope).filter(e=>inR(e,r)),prev:all(c.scope).filter(e=>inR(e,pr)).length}}
+function tally(l,f){const m={};l.forEach(e=>{const k=f(e);if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+const bars=r=>r.length?'<div class="bars">'+r.map(([k,v])=>`<div class="br"><span class="bl" title="${esc(k)}">${esc(k)}</span><span class="bt"><i style="width:${v/r[0][1]*100}%"></i></span><b>${v}</b></div>`).join('')+'</div>':'<p class="mut">No data for this period.</p>';
+function trend(l,r){const m=new Map();for(let d=new Date(r.s);d<r.e&&m.size<60;d=new Date(d.getFullYear(),d.getMonth()+1,1))m.set(d.getFullYear()+'-'+d.getMonth(),[d.toLocaleDateString('en-IN',{month:'short'}),0]);
+ l.forEach(e=>{const d=new Date(e.date+'T00:00:00'),k=d.getFullYear()+'-'+d.getMonth();if(m.has(k))m.get(k)[1]++});
+ const a=[...m.values()],mx=Math.max(1,...a.map(x=>x[1]));return{a,html:'<div class="cols">'+a.map(([k,v])=>`<div title="${v}"><span>${v||''}</span><i style="height:${v/mx*85}%"></i><span>${k}</span></div>`).join('')+'</div>'}}
+const cap=(r,t,w)=>r.length?`<p class="cap">${esc(r[0][0])} leads with ${r[0][1]} of ${t} ${w} (${Math.round(r[0][1]/t*100)}%).</p>`:'';
+function narrative(l,prev,lab){const n=l.length;if(!n)return`No activity was recorded for ${lab}.`;
+ const ty=tally(l,e=>e.type),mps=new Set(l.map(e=>e.mp).filter(Boolean)),pa=new Set(l.map(e=>e.party).filter(Boolean)),mem=new Set(l.map(e=>e.by)),tr=trend(l,{s:l.reduce((a,e)=>e.date<a?e.date:a,'9'),e:new Date(2100,0,1)});
+ let t=`In ${lab}, Sansad Hub logged ${n} ${n>1?'activities':'activity'} across ${ty.length} ${ty.length>1?'categories':'category'}. ${ty[0][0]} was the largest area with ${ty[0][1]} entries (${Math.round(ty[0][1]/n*100)}%).`;
+ if(mps.size)t+=` The work supported ${mps.size} MP${mps.size>1?'s':''}${pa.size?' from '+pa.size+' part'+(pa.size>1?'ies':'y'):''}.`;
+ t+=` ${mem.size} team member${mem.size>1?'s':''} contributed to the record.`;
+ if(prev!=null)t+=prev>0?` Activity ${n>=prev?'rose':'fell'} ${Math.abs(Math.round((n-prev)/prev*100))}% against the previous period (${prev} entries).`:' Nothing had been logged in the previous period, so no comparison is possible.';
+ return t}
+function sections(l,r,ids,lab,prev){const o=[],n=l.length,ty=tally(l,e=>e.type),mem=tally(l,e=>nm(e.by)),pa=tally(l,e=>e.party),mp=tally(l,e=>e.mp),ses=tally(l,e=>e.session),top=tally(l,e=>e.topic);
+ const box=(id,h,b,c='')=>ids.includes(id)?`<div class="card"><h3>${h}</h3>${b}${c}</div>`:'';
+ const tb=(rows,h)=>`<div class="tw"><table><tr><th>${h}</th><th>Entries</th><th>Share</th></tr>${rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td><td>${Math.round(v/n*100)}%</td></tr>`).join('')}</table></div>`;
+ if(ids.includes('hl'))o.push(`<div class="kpis"><div class="kpi"><b>${n}</b><span>Total activities</span></div><div class="kpi"><b>${ty.length}</b><span>Categories active</span></div><div class="kpi"><b>${new Set(l.map(e=>e.mp).filter(Boolean)).size}</b><span>MPs supported</span></div><div class="kpi"><b>${new Set(l.map(e=>e.by)).size}</b><span>Team members</span></div></div>`);
+ if(ids.includes('nar'))o.push(`<div class="card"><h3>Summary</h3><p id="sumtxt" contenteditable="true">${esc(S.rep&&S.rep.sum||narrative(l,prev,lab))}</p></div>`);
+ o.push(box('typ','Activity by category',bars(ty)+tb(ty,'Category'),cap(ty,n,'activities')));
+ if(ids.includes('trd')){const t=trend(l,r),pk=[...t.a].sort((a,b)=>b[1]-a[1])[0];o.push(`<div class="card"><h3>Monthly trend</h3>${t.html}${pk&&pk[1]?`<p class="cap">Busiest month: ${pk[0]} with ${pk[1]} entries.</p>`:''}</div>`)}
+ o.push(box('mem','Team contribution',bars(mem),cap(mem,n,'entries')));
+ o.push(box('mp','MPs supported',bars(mp.slice(0,15)),cap(mp,n,'entries')));
+ o.push(box('par','Parties',bars(pa),cap(pa,n,'entries')));
+ o.push(box('ses','Parliament sessions',bars(ses)));
+ o.push(box('top','Topics',bars(top.slice(0,15))));
+ if(ids.includes('rem'))o.push(`<div class="card"><h3>Remarks and next steps</h3><p id="remtxt" contenteditable="true" data-ph="Click here to add remarks, challenges and plans for the next period.">${esc(S.rep&&S.rep.rem||'')}</p></div>`);
+ if(ids.includes('set'))o.push(`<div class="card"><h3>Full dataset</h3><div class="tw"><table><tr><th>Date</th><th>Category</th><th>Details</th><th>MP</th><th>Party</th><th>By</th></tr>${[...l].sort((a,b)=>a.date<b.date?1:-1).map(e=>`<tr><td>${fmt(e.date)}</td><td>${esc(e.type)}</td><td>${esc(e.title)}</td><td>${esc(e.mp)}</td><td>${esc(e.party)}</td><td>${esc(nm(e.by))}</td></tr>`).join('')}</table></div></div>`);
+ return o.join('')}
+function dash(){const r=rangeOf(S.range),l=all().filter(e=>inR(e,r)),ty=tally(l,e=>e.type),mem=tally(l,e=>nm(e.by)),mp=tally(l,e=>e.mp),pa=tally(l,e=>e.party);
+ const opts=[['month','This month'],['q','This quarter'],['fy','This financial year'],['cy','This calendar year'],['all','All time']];
+ return`<div class="row"><label style="margin:0;max-width:260px">Period<select id="rng">${opts.map(([v,t])=>`<option value="${v}"${S.range===v?' selected':''}>${t}</option>`).join('')}</select></label><label style="margin:0;max-width:300px">Show<select id="scp"><option value="me">My entries only</option><option value="team"${S.scope==='team'?' selected':''}>Whole team (with imported files)</option></select></label><button class="btn g" id="impt">Import team files</button><span class="mut">${r.lab||''}</span></div>`+sections(l,r,['hl'],'')+`<div class="grid"><div class="card"><h3>By category</h3>${bars(ty)}${cap(ty,l.length,'activities')}</div><div class="card"><h3>Who is doing the work</h3>${bars(mem)}</div><div class="card"><h3>Monthly trend</h3>${trend(l,r).html}</div><div class="card"><h3>MPs supported</h3>${bars(mp.slice(0,8))}</div><div class="card"><h3>Parties</h3>${bars(pa)}</div></div>`}
+function add(){const e=S.edit?all().find(x=>x.id===S.edit):null,v=k=>esc(e?.[k]||'');const L=all('team'),u=k=>[...new Set(L.map(x=>x[k]).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('');
+ return`<div class="card"><h2>${e?'Edit entry':'Add an entry'}</h2><datalist id="dm">${u('mp')}</datalist><datalist id="dp">${u('party')}</datalist><datalist id="dt">${u('topic')}</datalist>
+<div class="f2"><label>Category<select id="f-type">${TYPES.map(t=>`<option${e&&e.type===t?' selected':''}>${t}</option>`).join('')}</select></label><label>Date<input type="date" id="f-date" value="${e?e.date:today()}"></label></div>
+<label>Details (title, subject or what was done)<input id="f-title" value="${v('title')}" placeholder="e.g. Question on safety of manual scavengers"></label>
+<div class="f2"><label>MP (if any)<input id="f-mp" list="dm" value="${v('mp')}" placeholder="Use the same spelling every time"></label><label>Party<input id="f-party" list="dp" value="${v('party')}"></label>
+<label>Topic or theme<input id="f-topic" list="dt" value="${v('topic')}" placeholder="Education, Employment, Rupee…"></label><label>Parliament session<select id="f-session"><option value="">None</option>${SESS.map(t=>`<option${e&&e.session===t?' selected':''}>${t}</option>`).join('')}</select></label></div>
+<label>Link (video, PDF, article, drive file)<input id="f-link" value="${v('link')}"></label><label>Notes<textarea id="f-notes">${v('notes')}</textarea></label>
+<button class="btn" id="save">${e?'Save changes':'Save entry'}</button> ${e?'<button class="btn g" id="cancel">Cancel</button>':''}</div>`}
+function list(){let l=all().sort((a,b)=>a.date<b.date?1:-1);if(S.ft)l=l.filter(e=>e.type===S.ft);if(S.q){const q=S.q.toLowerCase();l=l.filter(e=>[e.title,e.mp,e.party,e.topic,nm(e.by)].join(' ').toLowerCase().includes(q))}
+ return`<div class="row"><input id="q" placeholder="Search entries" value="${esc(S.q)}"><select id="ft"><option value="">All categories</option>${TYPES.map(t=>`<option${S.ft===t?' selected':''}>${t}</option>`).join('')}</select><button class="btn g" id="imp">Import Excel or CSV</button></div><div class="card tw"><table><tr><th>Date</th><th>Category</th><th>Details</th><th>MP</th><th>By</th><th></th></tr>${l.map(e=>`<tr><td>${fmt(e.date)}</td><td><span class="chip">${esc(e.type)}</span></td><td>${esc(e.title)}${e.link?` <a href="${/^https?:/.test(e.link)?esc(e.link):'#'}" target="_blank" rel="noopener">link</a>`:''}</td><td>${esc(e.mp)}${e.party?' ('+esc(e.party)+')':''}</td><td>${esc(nm(e.by))}</td><td>${e.by===uid||canEdit?`<button class="btn g sm" data-ed="${e.id}">Edit</button> <button class="btn g sm" data-del="${e.id}">Delete</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6" class="mut">No entries yet.</td></tr>'}</table></div>`}
+function repView(){const c=S.rep;let h=`<div class="card noprint"><h2>Reports</h2><p class="mut">Every time you generate a report, you choose the period and the format first.</p><div class="row"><button class="btn" id="newrep">Create a report</button><button class="btn g" id="impt">Import team files</button><button class="btn g" id="exp">Export my file to send to the lead</button></div><p class="mut">Teammate files loaded: ${Object.keys(S.docs).length-1}</p></div>`;
+ if(c){const{r,l,prev}=rdata(c);
+ h+=`<div class="row noprint"><button class="btn g" id="dlh">Download report (HTML)</button><button class="btn g" id="dlc">Download dataset (CSV)</button><button class="btn g" id="prt">Print</button><span class="mut">Tip: click the summary or the remarks in the report to edit the wording.</span></div><div class="paper" id="paper"><h1 style="font-size:28px">${esc(c.title)}</h1><p class="mut">${esc(r.lab)} · ${fmt(iso(r.s))} to ${fmt(iso(new Date(r.e-864e5)))} · Prepared ${fmt(today())} · ${c.scope==='team'?'Whole team, '+new Set(l.map(e=>e.by)).size+' member(s)':'Entries of '+esc(myName)}</p>${sections(l,r,c.secs,r.lab,prev)}</div>`}
+ return h}
+function openSetup(){const n=new Date(),fy=n.getMonth()>=3?n.getFullYear():n.getFullYear()-1,c=S.rep||{},mo=s=>[...Array(12).keys()].map(i=>`<option value="${i}"${i===s?' selected':''}>${new Date(2000,i,1).toLocaleDateString('en-IN',{month:'long'})}</option>`).join('');
+ $('#rf').innerHTML=`<h2>Set up your report</h2><label>Report type<select id="r-kind"><option value="q">Quarterly</option><option value="half">Half-yearly</option><option value="year">Yearly</option><option value="months">Custom: choose months and years</option><option value="dates">Custom: exact dates, from and to</option></select></label><div class="f2" id="r-std"><label>Year basis<select id="r-basis"><option value="fy">Financial year (Apr to Mar)</option><option value="cy">Calendar year</option></select></label>
+<label>Year starting<select id="r-year">${[0,1,2,3].map(i=>`<option>${fy-i}</option>`).join('')}</select></label><label>Which one<select id="r-idx"></select></label></div>
+<div class="f2" id="r-m"><label>From month<select id="r-fm">${mo(3)}</select></label><label>From year<input type="number" id="r-fy" value="${fy}"></label><label>To month<select id="r-tm">${mo(n.getMonth())}</select></label><label>To year<input type="number" id="r-ty" value="${n.getFullYear()}"></label></div>
+<div class="f2" id="r-d"><label>From date<input type="date" id="r-from" value="${fy}-04-01"></label><label>To date<input type="date" id="r-to" value="${today()}"></label></div>
+<label>Report format<select id="r-pre"><option value="full">Full progress report (everything)</option><option value="exec">Executive summary</option><option value="visual">Visual snapshot (charts with captions)</option><option value="data">Data tables and dataset</option><option value="custom">Custom (pick sections)</option></select></label>
+<div class="chk" id="r-secs">${Object.entries(SECS).map(([k,v])=>`<label><input type="checkbox" value="${k}" checked>${v}</label>`).join('')}</div>
+<label style="margin-top:12px">Whose entries go in this report<select id="r-scope"><option value="me">Only my entries on this device</option><option value="team"${(c.scope||S.scope)==='team'?' selected':''}>Whole team (my entries plus imported team files)</option></select></label>
+<label style="margin-top:12px">Report title<input id="r-title" value="${esc(c.title||'Sansad Hub Progress Report')}"></label>
+<div class="row"><button class="btn" value="go" id="r-go">Generate report</button><button class="btn g" value="x">Cancel</button></div>`;
+ const kind=()=>$('#r-kind').value,idx=()=>{const k=kind();$('#r-std').hidden=k==='months'||k==='dates';$('#r-m').hidden=k!=='months';$('#r-d').hidden=k!=='dates';const m={q:['Q1','Q2','Q3','Q4'],half:['H1','H2'],year:['Full year']}[k]||[];$('#r-idx').innerHTML=m.map((x,i)=>`<option value="${i}">${x}</option>`).join('');$('#r-idx').disabled=k==='year'};
+ const pre=()=>{const p=$('#r-pre').value;document.querySelectorAll('#r-secs input').forEach(i=>{if(p!=='custom')i.checked=PRE[p].includes(i.value);i.disabled=p!=='custom'})};
+ $('#r-kind').onchange=idx;$('#r-pre').onchange=pre;idx();pre();
+ $('#r-go').onclick=ev=>{ev.preventDefault();const secs=[...document.querySelectorAll('#r-secs input:checked')].map(i=>i.value);if(!secs.length)return toast('Pick at least one section');
+  const k=kind();if(k==='dates'&&(!$('#r-from').value||!$('#r-to').value||$('#r-from').value>$('#r-to').value))return toast('Choose a valid from date and to date');if(k==='months'&&new Date(+$('#r-fy').value,+$('#r-fm').value,1)>new Date(+$('#r-ty').value,+$('#r-tm').value,1))return toast('The end month must not be before the start month');
+  S.rep={kind:k,basis:$('#r-basis').value,year:+$('#r-year').value,idx:+$('#r-idx').value||0,fm:+$('#r-fm').value,fy:+$('#r-fy').value,tm:+$('#r-tm').value,ty:+$('#r-ty').value,from:$('#r-from').value,to:$('#r-to').value,secs,scope:$('#r-scope').value,title:$('#r-title').value||'Progress Report'};$('#dlg').close();S.view='rep';render()};
+ $('#dlg').showModal()}
+function openImport(){let rows=[];$('#rf').innerHTML=`<h2>Import from Excel or CSV</h2><p class="mut">Recognised columns: category, MP (a party in brackets is split out), details, link, date, topic, session, notes. Rows with no date get the date below.</p><label>File<input type="file" id="i-file" accept=".xlsx,.xls,.csv"></label><label>Date for rows without one<input type="date" id="i-date" value="${today()}"></label><p id="i-info" class="mut"></p><div class="row"><button class="btn" id="i-go" disabled>Import</button><button class="btn g" value="x">Cancel</button></div>`;
+ $('#i-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(typeof XLSX==='undefined')return toast('The import library did not load');try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});$('#i-info').textContent=rows.length+' rows found';$('#i-go').disabled=!rows.length}catch(x){toast('Could not read that file')}};
+ $('#i-go').onclick=async ev=>{ev.preventDefault();if(!uid)return toast('Sign in first');const dd=$('#i-date').value,pick=(r,re)=>{const k=Object.keys(r).find(k=>re.test(k.trim().toLowerCase()));return k?r[k]:''};
+  const items=rows.map(r=>{const raw=String(pick(r,/^(mp|member)/)).trim(),m=/^(.*?)\s*\(([^)]+)\)\s*$/.exec(raw),t=String(pick(r,/type|categor/)).trim(),dv=pick(r,/date/),lk=String(pick(r,/link|url/)).trim(),ok=/^https?:/.test(lk);let date=dd;if(dv instanceof Date)date=iso(dv);else if(/^\d{4}-\d{2}-\d{2}/.test(String(dv)))date=String(dv).slice(0,10);
+   return{id:Math.random().toString(36).slice(2,10),ts:Date.now(),type:TYPES.find(x=>x.toLowerCase()===t.toLowerCase())||'Other',date,title:String(pick(r,/detail|title|subject/)).trim()||t,mp:m?m[1].trim():raw,party:m?m[2].trim():String(pick(r,/party/)).trim(),topic:String(pick(r,/topic|theme/)).trim(),session:String(pick(r,/session/)).trim(),link:ok?lk:'',notes:[String(pick(r,/note/)).trim(),ok?'':lk].filter(Boolean).join(' | ')}}).filter(x=>x.title);
+  try{await db.doc('entries/'+uid).set({items:[...(S.docs[uid]||[]),...items]});$('#dlg').close();toast(items.length+' entries imported');S.view='list';render()}catch(x){toast('Import failed')}};
+ $('#dlg').showModal()}
+const csvOf=l=>[['Date','Category','Details','MP','Party','Session','Topic','Link','Team member','Notes']].concat(l.map(e=>[e.date,e.type,e.title,e.mp,e.party,e.session,e.topic,e.link,nm(e.by),e.notes])).map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+function save(name,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function pickFile(cb){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{cb(JSON.parse(await i.files[0].text()))}catch(e){toast('That is not a valid Sansad Hub file')}};i.click()}
+function importTeam(){const i=document.createElement('input');i.type='file';i.accept='.json';i.multiple=true;i.onchange=async()=>{let n=0,bad=0;for(const fl of i.files){try{const f=JSON.parse(await fl.text());if(!f.uid||!Array.isArray(f.items)||f.uid===uid){bad++;continue}S.docs[f.uid]=f.items;S.names[f.uid]=f.name||'Team member';n++}catch(e){bad++}}persist();if(n)S.scope='team';toast(n+' team file'+(n===1?'':'s')+' imported'+(bad?', '+bad+' skipped':''));render()};i.click()}
+function datav(){const t=Object.keys(S.docs).filter(u=>u!==uid);return`<div class="card"><h2>Your data stays on this device</h2><p>Nothing is sent to any server. Browsers can clear stored data, so export a backup regularly.</p><div class="row"><button class="btn" id="exp">Export my data</button><button class="btn g" id="rst">Restore my backup</button></div></div><div class="card"><h2>Team view</h2><p>Each teammate exports their file and sends it to you privately. Import the files here and the dashboard and reports include everyone. A person's newer file replaces their older one.</p><button class="btn" id="tm">Import a teammate’s file</button><p class="mut">${t.length?'Loaded: '+t.map(u=>esc(nm(u))+' ('+S.docs[u].length+')').join(', '):'No teammate files loaded yet.'}</p>${t.length?'<button class="btn g sm" id="rmt">Remove all teammate files</button>':''}</div>`}
+function bind(){const g=s=>$(s);
+ if(g('#rng'))g('#rng').onchange=e=>{S.range=e.target.value;render()};
+ if(g('#q'))g('#q').oninput=e=>{S.q=e.target.value;const p=e.target.selectionStart;render();const q=g('#q');q.focus();q.setSelectionRange(p,p)};
+ if(g('#ft'))g('#ft').onchange=e=>{S.ft=e.target.value;render()};
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>del(b.dataset.del));
+ document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{S.edit=b.dataset.ed;S.view='add';render()});
+ if(g('#save'))g('#save').onclick=saveEntry;if(g('#cancel'))g('#cancel').onclick=()=>{S.edit=null;S.view='list';render()};
+ if(g('#newrep'))g('#newrep').onclick=openSetup;if(g('#imp'))g('#imp').onclick=openImport;if(g('#scp'))g('#scp').onchange=e=>{S.scope=e.target.value;render()};if(g('#impt'))g('#impt').onclick=importTeam;
+ if(g('#exp'))g('#exp').onclick=()=>save('sansad-hub-'+myName.replace(/\W+/g,'-')+'.json',JSON.stringify({v:1,uid,name:myName,items:S.docs[uid]||[]}));
+ if(g('#tm'))g('#tm').onclick=importTeam;
+ if(g('#rst'))g('#rst').onclick=()=>pickFile(f=>{if(!Array.isArray(f.items)||!f.uid)return toast('Not a valid file');if(!confirm('Replace your entries with this backup?'))return;delete S.docs[uid];delete S.names[uid];uid=f.uid;myName=f.name||myName;S.docs[uid]=f.items;S.names[uid]=myName;persist();render()});
+ if(g('#rmt'))g('#rmt').onclick=()=>{if(!confirm('Remove all teammate files from this device?'))return;Object.keys(S.docs).forEach(u=>{if(u!==uid){delete S.docs[u];delete S.names[u]}});persist();render()};
+ if(g('#sumtxt'))g('#sumtxt').oninput=e=>{S.rep.sum=e.target.innerText};if(g('#remtxt'))g('#remtxt').oninput=e=>{S.rep.rem=e.target.innerText};
+ 
+ if(g('#dlh'))g('#dlh').onclick=()=>save('sansad-hub-report.html','<!DOCTYPE html><meta charset=utf-8><title>'+esc(S.rep.title)+'</title><style>body{font:15px/1.5 sans-serif;color:#17233b;max-width:900px;margin:24px auto;padding:0 16px}.card,.kpi{border:1px solid #ddd8ca;border-radius:8px;padding:14px;margin:12px 0}.kpis{display:flex;gap:10px}.kpi{flex:1}.kpi b{font-size:26px;display:block}.br{display:grid;grid-template-columns:35% 1fr 30px;gap:8px;margin:4px 0;font-size:13px}.bt{background:#ece7d8;height:12px;border-radius:6px}.bt i{display:block;height:100%;background:#1f6f6b}.cols{display:flex;gap:4px;align-items:flex-end;height:120px}.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-size:10px;text-align:center}.cols i{background:#c8401c;display:block}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #ddd8ca;padding:6px;text-align:left}.cap,.mut{color:#5d6679;font-size:13px}</style>'+g('#paper').innerHTML);
+ if(g('#dlc'))g('#dlc').onclick=()=>save('sansad-hub-dataset.csv',csvOf(rdata(S.rep).l));
+ if(g('#prt'))g('#prt').onclick=()=>{try{window.print()}catch(e){toast('Use Download instead')}}}
+async function saveEntry(){const v=k=>$('#f-'+k).value.trim(),en={type:v('type'),date:v('date'),title:v('title'),mp:v('mp'),party:v('party'),topic:v('topic'),session:v('session'),link:v('link'),notes:v('notes')};
+ if(!en.title||!en.date)return toast('Add a date and some details');if(!uid)return toast('Sign in to add entries');
+ try{if(S.edit){const o=all().find(x=>x.id===S.edit),it=S.docs[o.by].map(x=>x.id===S.edit?{...x,...en}:x);await db.doc('entries/'+o.by).set({items:it});S.edit=null}
+ else{const it=[...(S.docs[uid]||[]),{...en,id:Math.random().toString(36).slice(2,10),ts:Date.now()}];await db.doc('entries/'+uid).set({items:it})}
+ toast('Saved');S.view='list';render()}catch(e){toast(e.code==='quota_exceeded'?'Storage is full':'Could not save. Check you have Contributor access.')}}
+async function del(id){const o=all().find(x=>x.id===id);if(!o||!confirm('Delete this entry?'))return;try{await db.doc('entries/'+o.by).set({items:S.docs[o.by].filter(x=>x.id!==id)});toast('Deleted')}catch(e){toast('Could not delete')}}
+function render(){$('#nav').innerHTML=[['dash','Dashboard'],['add','Add entry'],['list','All entries'],['rep','Reports'],['data','Backup and team']].map(([k,t])=>`<button data-v="${k}" class="${S.view===k?'on':''}">${t}</button>`).join('');
+ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;if(S.view!=='add')S.edit=null;render()});
+ $('#main').innerHTML={dash,add,list,rep:repView,data:datav}[S.view]();bind()}
+let myName='';
+function persist(){localStorage.setItem('sh_data',JSON.stringify({uid,name:myName,docs:S.docs,names:S.names}))}
+function boot(){let d={};try{d=JSON.parse(localStorage.getItem('sh_data')||'{}')}catch(e){}
+ uid=d.uid||('u'+Math.random().toString(36).slice(2,10));S.docs=d.docs||{};S.names=d.names||{};myName=d.name||'';
+ if(!myName)myName=(prompt('Your name (shown in reports and in files you share with the team)')||'Me').trim()||'Me';
+ S.names[uid]=myName;S.docs[uid]=S.docs[uid]||[];persist();
+ db={doc:p=>({set:async x=>{S.docs[p.split('/')[1]]=x.items;persist()}})};
+ $('#who').textContent=myName+' · data stays on this device';render();
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+boot();
+</script>
+</body>
+</html>
